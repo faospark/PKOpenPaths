@@ -48,6 +48,20 @@ public class Plugin : BasePlugin
             ForestVillageArmorShopPatch.Initialize(harmony);
         }
 
+        // Kyaro Big Tree Treasure (Hunter Orb, Trio Painting, 80 Potch)
+        if (Config.EnableKyaroTreeTreasureEarly.Value)
+        {
+            Log.LogInfo("Registering Kyaro Big Tree treasure unlock patch...");
+            KyaroTreeTreasurePatch.Initialize(harmony);
+        }
+
+        // Rockaxe Castle Dungeon Escape Talisman
+        if (Config.EnableRockaxeDungeonEscapeTalisman.Value)
+        {
+            Log.LogInfo("Registering Rockaxe Castle dungeon Escape Talisman patch...");
+            RockaxeEscapeTalismanPatch.Initialize(harmony);
+        }
+
         Log.LogInfo("PKOpenPaths loaded successfully!");
     }
 }
