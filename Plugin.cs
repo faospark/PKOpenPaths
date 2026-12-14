@@ -6,7 +6,7 @@ using PKOpenPaths.Patches;
 
 namespace PKOpenPaths;
 
-[BepInPlugin("faospark.pkopenpaths", "PK Open Paths", "1.0.0")]
+[BepInPlugin("faospark.pkopenpaths", "PK Open Paths", "1.1.0")]
 [BepInDependency("faospark.pkcore", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("d3xMachina.suikoden_fix", BepInDependency.DependencyFlags.SoftDependency)]
 public class Plugin : BasePlugin
