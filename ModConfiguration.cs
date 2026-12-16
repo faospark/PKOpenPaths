@@ -60,7 +60,7 @@ public sealed class ModConfiguration
             "Suikoden 2 Rockaxe Castle",
             "EnableRockaxeDungeonEscapeTalisman",
             true,
-            "Allows using the Escape Talisman inside the Rockaxe Castle dungeon (vi06) once Rockaxe has been liberated (event_flag[20] bit 0x01), returning to vi06_00 in front of the exit door."
+            "Allows using the Escape Talisman inside the Rockaxe Castle dungeon (vi06, vi08) once Rockaxe has been liberated (event_flag[20] bit 0x01), returning to vi06_00 in front of the exit door."
         );
     }
 }

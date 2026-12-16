@@ -6,7 +6,7 @@ using HarmonyLib;
 namespace PKOpenPaths.Patches;
 
 /// <summary>
-/// Enables Escape Talisman usage inside the Rockaxe Castle dungeon (vi06)
+/// Enables Escape Talisman usage inside the Rockaxe Castle dungeon (vi06, vi08)
 /// once the Rockaxe liberation story is completed (event_flag[20] bit 0x01),
 /// and sets the escape destination to vi06_00 at (1040, 528) in front of the exit door.
 /// </summary>
@@ -15,14 +15,14 @@ public static class RockaxeEscapeTalismanPatch
     public static bool IsEnabled => Plugin.Config?.EnableRockaxeDungeonEscapeTalisman?.Value == true;
 
     private const int FlagMatildaStory = 20;       // Bit 0x01: Rockaxe liberated
+    private const int RockaxeAreaNo = 8;           // vi
+    private const int RockaxeDungeonTownNo = 5;    // vi06 (0-based: vi01=0 .. vi06=5, vi07=6, vi08=7)
     private const int RockaxeDungeonExitMapNo = 0; // vi06_00
     private const ushort EscapeDestX = 130;        // 130 * 8 = 1040 (P.x)
     private const ushort EscapeDestY = 66;         // 66 * 8 = 528  (P.y)
 
     private static bool _isOnRockaxeDungeon = false;
     private static bool _isPatched = false;
-    private static int _rockaxeAreaNo = 8;         // vi (updated from MACHICON.ano)
-    private static int _rockaxeDungeonTownNo = 6;  // vi06 (updated from MACHICON.vno)
     private static int _origSAreaNo;
     private static int _origSTownNo;
     private static int _origSMapNo;
@@ -66,7 +66,9 @@ public static class RockaxeEscapeTalismanPatch
         string raw = machicon.GetMapName() ?? string.Empty;
 
         bool isRockaxeDungeon = asset.StartsWith("vi06", StringComparison.OrdinalIgnoreCase)
-            || raw.StartsWith("vi06", StringComparison.OrdinalIgnoreCase);
+            || raw.StartsWith("vi06", StringComparison.OrdinalIgnoreCase)
+            || asset.StartsWith("vi08", StringComparison.OrdinalIgnoreCase)
+            || raw.StartsWith("vi08", StringComparison.OrdinalIgnoreCase);
 
         _isOnRockaxeDungeon = isRockaxeDungeon;
 
@@ -76,9 +78,6 @@ public static class RockaxeEscapeTalismanPatch
 
         if (isRockaxeDungeon && IsEnabled && (gw.event_flag[FlagMatildaStory] & 0x01) != 0)
         {
-            _rockaxeAreaNo = machicon.ano;
-            _rockaxeDungeonTownNo = machicon.vno;
-
             var gd = gw.game_data;
             if (!_isPatched)
             {
@@ -92,7 +91,7 @@ public static class RockaxeEscapeTalismanPatch
 
             SetEscapeDestination(gd);
             string mapLabel = !string.IsNullOrEmpty(raw) ? raw : asset;
-            Plugin.Log.LogInfo($"[RockaxeEscapeTalismanPatch] Escape destination patched on {mapLabel}: dest=vi06_00 (ano={_rockaxeAreaNo}, vno={_rockaxeDungeonTownNo}, mno={RockaxeDungeonExitMapNo}, {EscapeDestX * 8},{EscapeDestY * 8})");
+            Plugin.Log.LogInfo($"[RockaxeEscapeTalismanPatch] Escape destination patched on {mapLabel}: dest=vi06_00 (ano={RockaxeAreaNo}, vno={RockaxeDungeonTownNo}, mno={RockaxeDungeonExitMapNo}, {EscapeDestX * 8},{EscapeDestY * 8})");
         }
         else if (_isPatched)
         {
@@ -103,8 +102,8 @@ public static class RockaxeEscapeTalismanPatch
     public static void SetEscapeDestination(GSD2::GAME_DATA gd)
     {
         if (gd == null) return;
-        gd.s_area_no = _rockaxeAreaNo;
-        gd.s_town_no = _rockaxeDungeonTownNo;
+        gd.s_area_no = RockaxeAreaNo;
+        gd.s_town_no = RockaxeDungeonTownNo;
         gd.s_map_no = RockaxeDungeonExitMapNo;
         gd.s_x = EscapeDestX;
         gd.s_y = EscapeDestY;

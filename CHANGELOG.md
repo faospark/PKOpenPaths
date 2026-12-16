@@ -1,5 +1,13 @@
 # Changelog - PKOpenPaths
 
+## [2026-12-16]
+
+### Changed
+- **Rockaxe Castle Dungeon Escape Talisman (`vi06` & `vi08`)**:
+  - Extended [RockaxeEscapeTalismanPatch.cs](Patches/RockaxeEscapeTalismanPatch.cs) to also activate inside the upper/inner Rockaxe Castle dungeon maps (`vi08`) in addition to `vi06` once Rockaxe has been liberated (`event_flag[20] & 0x01`).
+  - Fixed the escape destination to constant `vi06_00` (`ano = 8`, `vno = 5`, `mno = 0`, coordinates `(1040, 528)`) so using the Escape Talisman from either `vi06` or `vi08` always warps cleanly to the `vi06_00` exit door.
+  - Updated the `[Suikoden 2 Rockaxe Castle]` -> `EnableRockaxeDungeonEscapeTalisman` description in [ModConfiguration.cs](ModConfiguration.cs).
+
 ## [2026-12-14]
 
 ### Added
